@@ -1,108 +1,98 @@
 #Avances del proyecto
 
-lista_cursos = []
+cursos = []
 
-def agregar_curso():
-    print("--- Agregar Nuevo Curso ---")
-    
-    nombre_curso = input("¿Cuál es el nombre del curso? ")
-    
-    if nombre_curso == "":
-        print("¡Error! Debes escribir el nombre del curso")
-        return
-    
-    try:
-        nota = float(input("¿Cuál es la nota? (0 a 100): "))
-        
-        if nota < 0 or nota > 100:
-            print("¡Error! La nota debe estar entre 0 y 100")
-            return
-            
-    except:
-        print("¡Error! Debes escribir un número")
-        return
-    
-    curso_nuevo = {"nombre": nombre_curso, "nota": nota}
-    lista_cursos.append(curso_nuevo)
-    print(f"✓ Curso '{nombre_curso}' guardado con nota {nota}")
-    print()
-
-def ver_todos_cursos():
-    print("--- Todos los Cursos ---")
-    
-    if len(lista_cursos) == 0:
-        print("No hay cursos registrados todavía")
-        print()
-        return
-    
-    for i in range(len(lista_cursos)):
-        curso = lista_cursos[i]
-        numero = i + 1
-        print(f"{numero}. {curso['nombre']}: {curso['nota']} puntos")
-    print()
-
-def calcular_promedio():
-    print("--- Promedio General ---")
-    
-    if len(lista_cursos) == 0:
-        print("No hay cursos para calcular promedio")
-        print()
-        return
-    
-    suma_notas = 0
-    for curso in lista_cursos:
-        suma_notas = suma_notas + curso["nota"]
-    
-    promedio = suma_notas / len(lista_cursos)
-    print(f"El promedio de todos los cursos es: {promedio:.2f}")
-    print()
-
-def buscar_curso():
-    print("--- Buscar Curso ---")
-    
-    if len(lista_cursos) == 0:
-        print("No hay cursos registrados para buscar")
-        print()
-        return
-    
-    curso_buscado = input("¿Qué curso quieres buscar? ")
-    
-    encontrado = False
-    for curso in lista_cursos:
-        if curso["nombre"].lower() == curso_buscado.lower():
-            print(f"✓ Encontrado: {curso['nombre']} - Nota: {curso['nota']}")
-            encontrado = True
-            break
-    
-    if not encontrado:
-        print("No se encontró ese curso")
-    print()
-
-print("¡Bienvenido al Sistema de Notas!")
-print("=" * 40)
+print("=== SISTEMA DE NOTAS ===")
+print()
 
 while True:
+    
     print("¿Qué quieres hacer?")
-    print("1 - Agregar nuevo curso")
-    print("2 - Ver todos los cursos")
-    print("3 - Calcular promedio")
-    print("4 - Buscar un curso")
-    print("5 - Salir")
+    print("1. Agregar curso")
+    print("2. Ver mis cursos") 
+    print("3. Ver mi promedio")
+    print("4. Buscar curso")
+    print("5. Salir")
     
-    opcion = input("Elige una opción (1-5): ")
-    print()
+    que_hacer = input("Escribe el número: ")
     
-    if opcion == "1":
-        agregar_curso()
-    elif opcion == "2":
-        ver_todos_cursos()
-    elif opcion == "3":
-        calcular_promedio()
-    elif opcion == "4":
-        buscar_curso()
-    elif opcion == "5":
-        print("¡Hasta luego!")
+    if que_hacer == "1":
+        print()
+        print("--- Agregar Curso ---")
+        
+        nombre = input("Nombre del curso: ")
+        
+        if nombre == "":
+            print("¡Tienes que escribir algo!")
+            continue
+        
+        try:
+            nota = float(input("Nota (0 a 100): "))
+        except:
+            print("¡Eso no es un número!")
+            continue
+        
+        if nota < 0 or nota > 100:
+            print("¡La nota debe estar entre 0 y 100!")
+            continue
+        
+        curso_nuevo = [nombre, nota]
+        cursos.append(curso_nuevo)
+        print(f"¡Guardado! {nombre} con nota {nota}")
+        print()
+    
+    elif que_hacer == "2":
+        print()
+        print("--- Mis Cursos ---")
+        
+        if len(cursos) == 0:
+            print("No tienes cursos todavía")
+        else:
+            for i in range(len(cursos)):
+                nombre = cursos[i][0]
+                nota = cursos[i][1] 
+                print(f"{i+1}. {nombre}: {nota}")
+        print()
+    
+    elif que_hacer == "3":
+        print()
+        print("--- Mi Promedio ---")
+        
+        if len(cursos) == 0:
+            print("No tienes cursos para calcular promedio")
+        else:
+            total = 0
+            for curso in cursos:
+                total = total + curso[1]
+            
+            promedio = total / len(cursos)
+            print(f"Tu promedio es: {promedio:.1f}")
+        print()
+    
+    elif que_hacer == "4":
+        print()
+        print("--- Buscar Curso ---")
+        
+        if len(cursos) == 0:
+            print("No tienes cursos para buscar")
+        else:
+            buscar = input("¿Qué curso buscas? ")
+            
+            encontrado = False
+            for curso in cursos:
+                if curso[0].lower() == buscar.lower():
+                    print(f"Encontrado: {curso[0]} - Nota: {curso[1]}")
+                    encontrado = True
+                    break
+            
+            if not encontrado:
+                print("No encontré ese curso")
+        print()
+    
+    elif que_hacer == "5":
+        print("¡Chao!")
         break
+    
     else:
-        print("Opción no válida. Elige un número del 1 al 5")
+        print("¡Elige un número del 1 al 5!")
         print()
